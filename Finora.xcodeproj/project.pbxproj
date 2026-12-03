@@ -1,0 +1,708 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0412241530285AED00DC1829 /* AppPrimaryButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0412241430285AED00DC1829 /* AppPrimaryButton.swift */; };
+		04122442302891E400DC1829 /* Transaction.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04122441302891E400DC1829 /* Transaction.swift */; };
+		041224543028F37400DC1829 /* PaywallScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 041224533028F37400DC1829 /* PaywallScreen.swift */; };
+		041224623029AE5A00DC1829 /* PaywallModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 041224613029AE5A00DC1829 /* PaywallModel.swift */; };
+		041224653029AF9D00DC1829 /* PaywallObservable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 041224643029AF9D00DC1829 /* PaywallObservable.swift */; };
+		041224BE3029D16300DC1829 /* StatsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 041224BD3029D16300DC1829 /* StatsView.swift */; };
+		041224C2302A454A00DC1829 /* InitialSetupObservable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 041224C1302A454A00DC1829 /* InitialSetupObservable.swift */; };
+		041224C4302A455A00DC1829 /* InitialSetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 041224C3302A455A00DC1829 /* InitialSetupView.swift */; };
+		0415FAF4305BFE570097FF50 /* CategorySelectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0415FAF2305BFE1C0097FF50 /* CategorySelectionView.swift */; };
+		0415FAF5305BFE570097FF50 /* CardSurface.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0415FAF6305BFE570097FF50 /* CardSurface.swift */; };
+		042D8B4D30610D14003EFB17 /* SharedNavbar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 042D8B4C30610D14003EFB17 /* SharedNavbar.swift */; };
+		04801F713021FB1C00CCFB26 /* OnboardingModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04801F703021FB1C00CCFB26 /* OnboardingModel.swift */; };
+		04801F733021FB2400CCFB26 /* OnboardingObservable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04801F723021FB2400CCFB26 /* OnboardingObservable.swift */; };
+		04801F7D3021FE0200CCFB26 /* OnboardingScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04801F7B3021FE0200CCFB26 /* OnboardingScreen.swift */; };
+		04801F813022072D00CCFB26 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04801F803022072D00CCFB26 /* HomeView.swift */; };
+		04801F833022074B00CCFB26 /* BillSplitView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04801F823022074B00CCFB26 /* BillSplitView.swift */; };
+		04801F853022076800CCFB26 /* TransactionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04801F843022076800CCFB26 /* TransactionView.swift */; };
+		04801F873022077600CCFB26 /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04801F863022077600CCFB26 /* ProfileView.swift */; };
+		04AA8E23300BA51600B333C3 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 04AA8E1E300BA51600B333C3 /* Assets.xcassets */; };
+		04AA8E25300BA51600B333C3 /* CustomFont.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04AA8E20300BA51600B333C3 /* CustomFont.swift */; };
+		04AA8E26300BA51600B333C3 /* FinoraApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04AA8E21300BA51600B333C3 /* FinoraApp.swift */; };
+		04AA8E3D300BA53D00B333C3 /* Poppins-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 04AA8E37300BA53D00B333C3 /* Poppins-SemiBold.ttf */; };
+		04AA8E3E300BA53D00B333C3 /* Poppins-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 04AA8E32300BA53D00B333C3 /* Poppins-Light.ttf */; };
+		04AA8E40300BA53D00B333C3 /* Poppins-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 04AA8E36300BA53D00B333C3 /* Poppins-Regular.ttf */; };
+		04AA8E43300BA53D00B333C3 /* Poppins-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 04AA8E34300BA53D00B333C3 /* Poppins-Medium.ttf */; };
+		04AA8E49300BA53D00B333C3 /* Poppins-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 04AA8E2B300BA53D00B333C3 /* Poppins-Bold.ttf */; };
+		04AA8E54300BA69F00B333C3 /* SplashScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04AA8E53300BA69F00B333C3 /* SplashScreen.swift */; };
+		04AA8E60300BA6D100B333C3 /* SplashObservable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04AA8E5F300BA6D100B333C3 /* SplashObservable.swift */; };
+		04AA8E66300C000800B333C3 /* Router.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04AA8E63300C000800B333C3 /* Router.swift */; };
+		04B49A2B3027374200829547 /* UserDefaultsManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04B49A263027374200829547 /* UserDefaultsManager.swift */; };
+		04B49A3C3027AAC600829547 /* CustomColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04B49A3B3027AAC600829547 /* CustomColors.swift */; };
+		04BF9DFD30436AAA003BF4AC /* TransactionForm.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04BF9DFC30436AAA003BF4AC /* TransactionForm.swift */; };
+		04EE222430567A21002C535D /* TransactionEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04EE222330567A21002C535D /* TransactionEngine.swift */; };
+		04EE22343056B43C002C535D /* AddBudgetSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04EE22333056B43C002C535D /* AddBudgetSheet.swift */; };
+		04FC7313302B135A0035EE13 /* TabbarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04FC7312302B135A0035EE13 /* TabbarView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0412241430285AED00DC1829 /* AppPrimaryButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppPrimaryButton.swift; sourceTree = "<group>"; };
+		04122441302891E400DC1829 /* Transaction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Transaction.swift; sourceTree = "<group>"; };
+		041224533028F37400DC1829 /* PaywallScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallScreen.swift; sourceTree = "<group>"; };
+		041224613029AE5A00DC1829 /* PaywallModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallModel.swift; sourceTree = "<group>"; };
+		041224643029AF9D00DC1829 /* PaywallObservable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallObservable.swift; sourceTree = "<group>"; };
+		041224BD3029D16300DC1829 /* StatsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatsView.swift; sourceTree = "<group>"; };
+		041224C1302A454A00DC1829 /* InitialSetupObservable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InitialSetupObservable.swift; sourceTree = "<group>"; };
+		041224C3302A455A00DC1829 /* InitialSetupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InitialSetupView.swift; sourceTree = "<group>"; };
+		0415FAF2305BFE1C0097FF50 /* CategorySelectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategorySelectionView.swift; sourceTree = "<group>"; };
+		0415FAF6305BFE570097FF50 /* CardSurface.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardSurface.swift; sourceTree = "<group>"; };
+		042D8B4C30610D14003EFB17 /* SharedNavbar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedNavbar.swift; sourceTree = "<group>"; };
+		04801F703021FB1C00CCFB26 /* OnboardingModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingModel.swift; sourceTree = "<group>"; };
+		04801F723021FB2400CCFB26 /* OnboardingObservable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingObservable.swift; sourceTree = "<group>"; };
+		04801F7B3021FE0200CCFB26 /* OnboardingScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingScreen.swift; sourceTree = "<group>"; };
+		04801F803022072D00CCFB26 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		04801F823022074B00CCFB26 /* BillSplitView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BillSplitView.swift; sourceTree = "<group>"; };
+		04801F843022076800CCFB26 /* TransactionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransactionView.swift; sourceTree = "<group>"; };
+		04801F863022077600CCFB26 /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
+		04AA8E0E300BA31300B333C3 /* Finora.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Finora.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		04AA8E1E300BA51600B333C3 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		04AA8E20300BA51600B333C3 /* CustomFont.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomFont.swift; sourceTree = "<group>"; };
+		04AA8E21300BA51600B333C3 /* FinoraApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FinoraApp.swift; sourceTree = "<group>"; };
+		04AA8E27300BA52400B333C3 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		04AA8E2B300BA53D00B333C3 /* Poppins-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Poppins-Bold.ttf"; sourceTree = "<group>"; };
+		04AA8E32300BA53D00B333C3 /* Poppins-Light.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Poppins-Light.ttf"; sourceTree = "<group>"; };
+		04AA8E34300BA53D00B333C3 /* Poppins-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Poppins-Medium.ttf"; sourceTree = "<group>"; };
+		04AA8E36300BA53D00B333C3 /* Poppins-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Poppins-Regular.ttf"; sourceTree = "<group>"; };
+		04AA8E37300BA53D00B333C3 /* Poppins-SemiBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Poppins-SemiBold.ttf"; sourceTree = "<group>"; };
+		04AA8E53300BA69F00B333C3 /* SplashScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashScreen.swift; sourceTree = "<group>"; };
+		04AA8E5F300BA6D100B333C3 /* SplashObservable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashObservable.swift; sourceTree = "<group>"; };
+		04AA8E63300C000800B333C3 /* Router.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Router.swift; sourceTree = "<group>"; };
+		04B49A263027374200829547 /* UserDefaultsManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserDefaultsManager.swift; sourceTree = "<group>"; };
+		04B49A3B3027AAC600829547 /* CustomColors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomColors.swift; sourceTree = "<group>"; };
+		04BF9DFC30436AAA003BF4AC /* TransactionForm.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransactionForm.swift; sourceTree = "<group>"; };
+		04EE222330567A21002C535D /* TransactionEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransactionEngine.swift; sourceTree = "<group>"; };
+		04EE22333056B43C002C535D /* AddBudgetSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddBudgetSheet.swift; sourceTree = "<group>"; };
+		04FC7312302B135A0035EE13 /* TabbarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabbarView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		04AA8E0B300BA31300B333C3 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		041224633029AE6100DC1829 /* Paywall */ = {
+			isa = PBXGroup;
+			children = (
+				041224613029AE5A00DC1829 /* PaywallModel.swift */,
+				041224643029AF9D00DC1829 /* PaywallObservable.swift */,
+				041224533028F37400DC1829 /* PaywallScreen.swift */,
+			);
+			path = Paywall;
+			sourceTree = "<group>";
+		};
+		0415FAF3305BFE2A0097FF50 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				0412241430285AED00DC1829 /* AppPrimaryButton.swift */,
+				0415FAF2305BFE1C0097FF50 /* CategorySelectionView.swift */,
+				0415FAF6305BFE570097FF50 /* CardSurface.swift */,
+				042D8B4C30610D14003EFB17 /* SharedNavbar.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		04801F6F3021FB1800CCFB26 /* Onboarding */ = {
+			isa = PBXGroup;
+			children = (
+				04801F763021FDBD00CCFB26 /* Model */,
+				04801F773021FDC600CCFB26 /* Observable */,
+				04801F7C3021FE0200CCFB26 /* View */,
+			);
+			path = Onboarding;
+			sourceTree = "<group>";
+		};
+		04801F763021FDBD00CCFB26 /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				04801F703021FB1C00CCFB26 /* OnboardingModel.swift */,
+			);
+			path = Model;
+			sourceTree = "<group>";
+		};
+		04801F773021FDC600CCFB26 /* Observable */ = {
+			isa = PBXGroup;
+			children = (
+				04801F723021FB2400CCFB26 /* OnboardingObservable.swift */,
+			);
+			path = Observable;
+			sourceTree = "<group>";
+		};
+		04801F7C3021FE0200CCFB26 /* View */ = {
+			isa = PBXGroup;
+			children = (
+				04801F7B3021FE0200CCFB26 /* OnboardingScreen.swift */,
+			);
+			path = View;
+			sourceTree = "<group>";
+		};
+		04801F893022089200CCFB26 /* Tabbar */ = {
+			isa = PBXGroup;
+			children = (
+				04FC7312302B135A0035EE13 /* TabbarView.swift */,
+			);
+			path = Tabbar;
+			sourceTree = "<group>";
+		};
+		0482174A30486D7600A4BC81 /* Home */ = {
+			isa = PBXGroup;
+			children = (
+				04EE22253056B27F002C535D /* Views */,
+			);
+			path = Home;
+			sourceTree = "<group>";
+		};
+		0482174B30486D7E00A4BC81 /* Bill Splitter */ = {
+			isa = PBXGroup;
+			children = (
+				04801F823022074B00CCFB26 /* BillSplitView.swift */,
+			);
+			path = "Bill Splitter";
+			sourceTree = "<group>";
+		};
+		0482174C30486D8900A4BC81 /* Analytics */ = {
+			isa = PBXGroup;
+			children = (
+				041224BD3029D16300DC1829 /* StatsView.swift */,
+			);
+			path = Analytics;
+			sourceTree = "<group>";
+		};
+		0482174D30486D9400A4BC81 /* Profile */ = {
+			isa = PBXGroup;
+			children = (
+				04801F863022077600CCFB26 /* ProfileView.swift */,
+			);
+			path = Profile;
+			sourceTree = "<group>";
+		};
+		0482174E30486DAD00A4BC81 /* Transaction */ = {
+			isa = PBXGroup;
+			children = (
+				0482175330486E7800A4BC81 /* Models */,
+				0482175230486E6E00A4BC81 /* Views */,
+			);
+			path = Transaction;
+			sourceTree = "<group>";
+		};
+		0482174F30486E2F00A4BC81 /* Observables */ = {
+			isa = PBXGroup;
+			children = (
+				041224C1302A454A00DC1829 /* InitialSetupObservable.swift */,
+			);
+			path = Observables;
+			sourceTree = "<group>";
+		};
+		0482175030486E4100A4BC81 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				041224C3302A455A00DC1829 /* InitialSetupView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		0482175230486E6E00A4BC81 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				04BF9DFE30436B10003BF4AC /* Transaction Sheets */,
+				04801F843022076800CCFB26 /* TransactionView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		0482175330486E7800A4BC81 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				04122441302891E400DC1829 /* Transaction.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		048A549C3057FE15000F28A8 /* Home Sheets */ = {
+			isa = PBXGroup;
+			children = (
+				04EE22333056B43C002C535D /* AddBudgetSheet.swift */,
+			);
+			path = "Home Sheets";
+			sourceTree = "<group>";
+		};
+		04AA8E05300BA31300B333C3 = {
+			isa = PBXGroup;
+			children = (
+				04AA8E22300BA51600B333C3 /* Finora */,
+				04AA8E0F300BA31300B333C3 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		04AA8E0F300BA31300B333C3 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				04AA8E0E300BA31300B333C3 /* Finora.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		04AA8E22300BA51600B333C3 /* Finora */ = {
+			isa = PBXGroup;
+			children = (
+				04AA8E27300BA52400B333C3 /* Info.plist */,
+				04AA8E50300BA63600B333C3 /* Core */,
+				0415FAF3305BFE2A0097FF50 /* Components */,
+				04EE22263056B350002C535D /* Engine */,
+				04AA8E51300BA63C00B333C3 /* Utilities */,
+				04AA8E52300BA64600B333C3 /* Module */,
+				04AA8E4F300BA62300B333C3 /* Resources */,
+			);
+			path = Finora;
+			sourceTree = "<group>";
+		};
+		04AA8E3B300BA53D00B333C3 /* Poppins */ = {
+			isa = PBXGroup;
+			children = (
+				04AA8E2B300BA53D00B333C3 /* Poppins-Bold.ttf */,
+				04AA8E32300BA53D00B333C3 /* Poppins-Light.ttf */,
+				04AA8E34300BA53D00B333C3 /* Poppins-Medium.ttf */,
+				04AA8E36300BA53D00B333C3 /* Poppins-Regular.ttf */,
+				04AA8E37300BA53D00B333C3 /* Poppins-SemiBold.ttf */,
+			);
+			path = Poppins;
+			sourceTree = "<group>";
+		};
+		04AA8E4F300BA62300B333C3 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				04AA8E1E300BA51600B333C3 /* Assets.xcassets */,
+				04AA8E3B300BA53D00B333C3 /* Poppins */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		04AA8E50300BA63600B333C3 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				04AA8E21300BA51600B333C3 /* FinoraApp.swift */,
+				04AA8E63300C000800B333C3 /* Router.swift */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		04AA8E51300BA63C00B333C3 /* Utilities */ = {
+			isa = PBXGroup;
+			children = (
+				04AA8E20300BA51600B333C3 /* CustomFont.swift */,
+				04B49A263027374200829547 /* UserDefaultsManager.swift */,
+				04B49A3B3027AAC600829547 /* CustomColors.swift */,
+			);
+			path = Utilities;
+			sourceTree = "<group>";
+		};
+		04AA8E52300BA64600B333C3 /* Module */ = {
+			isa = PBXGroup;
+			children = (
+				04AA8E67300C041200B333C3 /* Splash */,
+				04801F6F3021FB1800CCFB26 /* Onboarding */,
+				04B49A283027374200829547 /* InitialSetup */,
+				0482174A30486D7600A4BC81 /* Home */,
+				0482174B30486D7E00A4BC81 /* Bill Splitter */,
+				0482174C30486D8900A4BC81 /* Analytics */,
+				0482174D30486D9400A4BC81 /* Profile */,
+				0482174E30486DAD00A4BC81 /* Transaction */,
+				04801F893022089200CCFB26 /* Tabbar */,
+				041224633029AE6100DC1829 /* Paywall */,
+			);
+			path = Module;
+			sourceTree = "<group>";
+		};
+		04AA8E67300C041200B333C3 /* Splash */ = {
+			isa = PBXGroup;
+			children = (
+				04AA8E68300C041A00B333C3 /* Observables */,
+				04AA8E69300C042300B333C3 /* Views */,
+			);
+			path = Splash;
+			sourceTree = "<group>";
+		};
+		04AA8E68300C041A00B333C3 /* Observables */ = {
+			isa = PBXGroup;
+			children = (
+				04AA8E5F300BA6D100B333C3 /* SplashObservable.swift */,
+			);
+			path = Observables;
+			sourceTree = "<group>";
+		};
+		04AA8E69300C042300B333C3 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				04AA8E53300BA69F00B333C3 /* SplashScreen.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		04B49A283027374200829547 /* InitialSetup */ = {
+			isa = PBXGroup;
+			children = (
+				0482174F30486E2F00A4BC81 /* Observables */,
+				0482175030486E4100A4BC81 /* Views */,
+			);
+			path = InitialSetup;
+			sourceTree = "<group>";
+		};
+		04BF9DFE30436B10003BF4AC /* Transaction Sheets */ = {
+			isa = PBXGroup;
+			children = (
+				04BF9DFC30436AAA003BF4AC /* TransactionForm.swift */,
+			);
+			path = "Transaction Sheets";
+			sourceTree = "<group>";
+		};
+		04EE22253056B27F002C535D /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				048A549C3057FE15000F28A8 /* Home Sheets */,
+				04801F803022072D00CCFB26 /* HomeView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		04EE22263056B350002C535D /* Engine */ = {
+			isa = PBXGroup;
+			children = (
+				04EE222330567A21002C535D /* TransactionEngine.swift */,
+			);
+			path = Engine;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		04AA8E0D300BA31300B333C3 /* Finora */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 04AA8E19300BA31400B333C3 /* Build configuration list for PBXNativeTarget "Finora" */;
+			buildPhases = (
+				04AA8E0A300BA31300B333C3 /* Sources */,
+				04AA8E0B300BA31300B333C3 /* Frameworks */,
+				04AA8E0C300BA31300B333C3 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Finora;
+			packageProductDependencies = (
+			);
+			productName = Divvy;
+			productReference = 04AA8E0E300BA31300B333C3 /* Finora.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		04AA8E06300BA31300B333C3 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2650;
+				LastUpgradeCheck = 2650;
+				TargetAttributes = {
+					04AA8E0D300BA31300B333C3 = {
+						CreatedOnToolsVersion = 26.5;
+					};
+				};
+			};
+			buildConfigurationList = 04AA8E09300BA31300B333C3 /* Build configuration list for PBXProject "Finora" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 04AA8E05300BA31300B333C3;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 04AA8E0F300BA31300B333C3 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				04AA8E0D300BA31300B333C3 /* Finora */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		04AA8E0C300BA31300B333C3 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				04AA8E23300BA51600B333C3 /* Assets.xcassets in Resources */,
+				04AA8E3D300BA53D00B333C3 /* Poppins-SemiBold.ttf in Resources */,
+				04AA8E3E300BA53D00B333C3 /* Poppins-Light.ttf in Resources */,
+				04AA8E40300BA53D00B333C3 /* Poppins-Regular.ttf in Resources */,
+				04AA8E43300BA53D00B333C3 /* Poppins-Medium.ttf in Resources */,
+				04AA8E49300BA53D00B333C3 /* Poppins-Bold.ttf in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		04AA8E0A300BA31300B333C3 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				04801F833022074B00CCFB26 /* BillSplitView.swift in Sources */,
+				04EE22343056B43C002C535D /* AddBudgetSheet.swift in Sources */,
+				041224543028F37400DC1829 /* PaywallScreen.swift in Sources */,
+				041224653029AF9D00DC1829 /* PaywallObservable.swift in Sources */,
+				04B49A2B3027374200829547 /* UserDefaultsManager.swift in Sources */,
+				042D8B4D30610D14003EFB17 /* SharedNavbar.swift in Sources */,
+				04801F7D3021FE0200CCFB26 /* OnboardingScreen.swift in Sources */,
+				0412241530285AED00DC1829 /* AppPrimaryButton.swift in Sources */,
+				04BF9DFD30436AAA003BF4AC /* TransactionForm.swift in Sources */,
+				04122442302891E400DC1829 /* Transaction.swift in Sources */,
+				04FC7313302B135A0035EE13 /* TabbarView.swift in Sources */,
+				04AA8E60300BA6D100B333C3 /* SplashObservable.swift in Sources */,
+				04AA8E54300BA69F00B333C3 /* SplashScreen.swift in Sources */,
+				04801F713021FB1C00CCFB26 /* OnboardingModel.swift in Sources */,
+				041224C4302A455A00DC1829 /* InitialSetupView.swift in Sources */,
+				041224623029AE5A00DC1829 /* PaywallModel.swift in Sources */,
+				04EE222430567A21002C535D /* TransactionEngine.swift in Sources */,
+				04AA8E25300BA51600B333C3 /* CustomFont.swift in Sources */,
+				04801F873022077600CCFB26 /* ProfileView.swift in Sources */,
+				04801F733021FB2400CCFB26 /* OnboardingObservable.swift in Sources */,
+				04AA8E26300BA51600B333C3 /* FinoraApp.swift in Sources */,
+				04801F853022076800CCFB26 /* TransactionView.swift in Sources */,
+				041224BE3029D16300DC1829 /* StatsView.swift in Sources */,
+				04801F813022072D00CCFB26 /* HomeView.swift in Sources */,
+				041224C2302A454A00DC1829 /* InitialSetupObservable.swift in Sources */,
+				0415FAF4305BFE570097FF50 /* CategorySelectionView.swift in Sources */,
+				0415FAF5305BFE570097FF50 /* CardSurface.swift in Sources */,
+				04B49A3C3027AAC600829547 /* CustomColors.swift in Sources */,
+				04AA8E66300C000800B333C3 /* Router.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		04AA8E17300BA31400B333C3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		04AA8E18300BA31400B333C3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		04AA8E1A300BA31400B333C3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Finora/Info.plist;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.-Finora";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		04AA8E1B300BA31400B333C3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Finora/Info.plist;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.-Finora";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		04AA8E09300BA31300B333C3 /* Build configuration list for PBXProject "Finora" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				04AA8E17300BA31400B333C3 /* Debug */,
+				04AA8E18300BA31400B333C3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		04AA8E19300BA31400B333C3 /* Build configuration list for PBXNativeTarget "Finora" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				04AA8E1A300BA31400B333C3 /* Debug */,
+				04AA8E1B300BA31400B333C3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 04AA8E06300BA31300B333C3 /* Project object */;
+}
