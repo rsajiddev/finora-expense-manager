@@ -5,209 +5,353 @@
 //  Created by RaZza on 13/09/2026.
 //
 
-import SwiftUI
 import SwiftData
+import SwiftUI
+import UIKit
 
 struct AddBudgetSheet: View {
     @Environment(TransactionEngine.self) private var engine
     @Environment(\.dismiss) private var dismiss
 
-    @State private var budgetInput: String = ""
-    private let quickAmounts: [Double] = [20000, 50000, 100000]
-    private var parsedAmount: Double? {
-        guard let value = Double(budgetInput), value > 0 else { return nil }
-        return value
-    }
+    @State private var rawDigits = ""
+    @State private var showSaveError = false
+    @FocusState private var isAmountFocused: Bool
+
+    private let quickAmounts: [Int] = [20_000, 50_000, 100_000]
+    private var currency: String { UserDefaultsManager.shared.currency }
     private var isUpdating: Bool { engine.monthlyBudget > 0 }
 
-    private var dailyEquivalent: Double? {
-        guard let amount = parsedAmount else { return nil }
-        let daysInMonth = Calendar.current.range(of: .day, in: .month, for: .now)?.count ?? 30
-        return amount / Double(daysInMonth)
+    private var parsedAmount: Double? {
+        guard let value = Int(rawDigits), value > 0 else { return nil }
+        return Double(value)
+    }
+
+    private var canSave: Bool {
+        guard let parsedAmount else { return false }
+        return parsedAmount != engine.monthlyBudget
+    }
+
+    private var digitsBinding: Binding<String> {
+        Binding(
+            get: { rawDigits },
+            set: { newValue in
+                let filtered = String(newValue.filter(\.isNumber).prefix(9))
+                if filtered != rawDigits {
+                    rawDigits = filtered
+                    showSaveError = false
+                }
+            }
+        )
+    }
+
+    private var formattedInput: String {
+        guard let number = Int(rawDigits) else { return "" }
+        return number.formatted(.number.grouping(.automatic))
     }
 
     var body: some View {
-        NavigationStack {
-            ZStack {
-                Color.whitePrimary.ignoresSafeArea()
-                VStack(spacing: 0) {
+        VStack(spacing: 0) {
+            topBar
+
+            ScrollView(showsIndicators: false) {
+                VStack(spacing: 20) {
                     header
                     amountCard
-                    dailyEquivalentLabel
                     quickAmountRow
-                    Spacer(minLength: 24)
+                    insightCard
+
+                    if showSaveError {
+                        HStack(spacing: 8) {
+                            Image(systemName: "exclamationmark.circle.fill")
+                            Text("Enter a valid budget between 1 and 999,999,999.")
+                        }
+                        .customFont(.poppinsRegular, size: .twelve)
+                        .foregroundStyle(Color.expenseColor)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    }
 
                     AppPrimaryButton(
                         title: isUpdating ? "Update Budget" : "Save Budget",
-                        textColor: Color.whitePrimary,
-                        backgroundColor: Color.blackPrimary,
+                        textColor: .whitePrimary,
+                        backgroundColor: .blackPrimary,
                         action: saveBudget
                     )
-                    .disabled(parsedAmount == nil)
-                    .opacity(parsedAmount == nil ? 0.4 : 1)
-                    .padding(.bottom, 12)
-                   
+                    .disabled(!canSave)
+                    .opacity(canSave ? 1 : 0.4)
+                    .padding(.top, 4)
                 }
-            }
-            .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
-                    Button {
-                        dismiss()
-                    } label: {
-                        Image("crossIcon")
-                            .renderingMode(.template)
-                            .resizable()
-                            .scaledToFit()
-                            .frame(width: 20, height: 20)
-                            .foregroundStyle(Color.blackPrimary)
-                    }
-                }
-            }
-            .onChange(of: budgetInput) { _, newValue in
-                sanitize(newValue)
+                .padding(.horizontal, 20)
+                .padding(.bottom, 24)
             }
         }
-    }
-
-    // MARK: Header
-    private var header: some View {
-        VStack(spacing: 10) {
-            ZStack {
-                Circle()
-                    .fill(Color.blackPrimary.opacity(0.12))
-                    .frame(width: 48, height: 48)
-                Image(systemName: "chart.pie.fill")
-                    .font(.system(size: 18, weight: .medium))
+        .background(Color.homeBackground.ignoresSafeArea())
+        .toolbar {
+            ToolbarItemGroup(placement: .keyboard) {
+                Spacer()
+                Button("Done") { isAmountFocused = false }
+                    .customFont(.poppinsSemiBold, size: .fourteen)
                     .foregroundStyle(Color.blackPrimary)
             }
-
-            Text(isUpdating ? "Update Monthly Budget" : "Set Monthly Budget")
-                .customFont(.poppinsMedium, size: .seventeen)
-                .foregroundStyle(Color.blackPrimary)
-
-            if isUpdating {
-                Text("Current: \(engine.monthlyBudget.formatted(.number.precision(.fractionLength(0...2)))) \(UserDefaultsManager.shared.currency)")
-                    .customFont(.poppinsRegular, size: .twelve)
-                    .foregroundStyle(Color.blackPrimary.opacity(0.5))
-            }
         }
-        .padding(.top, 12)
-        .padding(.bottom, 36)
+        .onAppear {
+            if isUpdating, rawDigits.isEmpty {
+                rawDigits = String(min(Int(engine.monthlyBudget.rounded()), 999_999_999))
+            }
+            isAmountFocused = true
+        }
     }
 
-    // MARK: Amount Input
-    private var amountCard: some View {
-        VStack(spacing: 4) {
-            HStack(alignment: .firstTextBaseline, spacing: 6) {
-                Text(UserDefaultsManager.shared.currency)
-                    .customFont(.poppinsMedium, size: .fifteen)
-                    .foregroundStyle(Color.blackPrimary.opacity(0.4))
-                
-                TextField("0", text: $budgetInput,prompt: Text("0")
-                    .foregroundStyle(Color.blackPrimary.opacity(0.25))
-                )
-                .keyboardType(.decimalPad)
-                .submitLabel(.done)
-                .tint(Color.blackPrimary)
-                .onSubmit(saveBudget)
-                .customFont(.poppinsSemiBold, size: .thirty)
-                .multilineTextAlignment(.center)
+    // MARK: - Top Bar
+    private var topBar: some View {
+        HStack {
+            Button {
+                dismiss()
+            } label: {
+                Image("crossIcon")
+                    .renderingMode(.template)
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 18, height: 18)
+                    .foregroundStyle(Color.blackPrimary)
+                    .frame(width: 44, height: 44)
+                    .contentShape(Rectangle())
+            }
+            .accessibilityLabel("Close")
+
+            Spacer()
+        }
+        .padding(.horizontal, 12)
+        .padding(.top, 8)
+    }
+
+    // MARK: - Header
+    private var header: some View {
+        VStack(spacing: 8) {
+            Image(systemName: "chart.pie.fill")
+                .font(.system(size: 20, weight: .medium))
                 .foregroundStyle(Color.blackPrimary)
-                .fixedSize(horizontal: true, vertical: false)
+                .frame(width: 48, height: 48)
+                .background(Color.blackPrimary.opacity(0.08), in: Circle())
+                .accessibilityHidden(true)
+
+            Text(isUpdating ? "Update Monthly Budget" : "Set Monthly Budget")
+                .customFont(.poppinsSemiBold, size: .twenty)
+                .foregroundStyle(Color.blackPrimary)
+                .multilineTextAlignment(.center)
+
+            if isUpdating {
+                Text("Current: \(formatAmount(engine.monthlyBudget)) \(currency)")
+                    .customFont(.poppinsRegular, size: .twelve)
+                    .foregroundStyle(Color.blackPrimary.opacity(0.6))
+                    .monospacedDigit()
             }
         }
         .frame(maxWidth: .infinity)
-        .padding(.vertical, 26)
-        .background(
-            RoundedRectangle(cornerRadius: 24, style: .continuous)
-                .fill(Color.blackPrimary.opacity(0.05))
-                .overlay(
-                    RoundedRectangle(cornerRadius: 24, style: .continuous)
-                        .stroke(Color.blackPrimary.opacity(0.08), lineWidth: 1.5)
-                )
-        )
-        .padding(.horizontal, 24)
     }
 
-    /// A live, genuinely useful piece of feedback rather than a
-    /// static caption — shows what the typed budget means day to day.
-    private var dailyEquivalentLabel: some View {
-        Group {
-            if let dailyEquivalent {
-                Text("≈ \(dailyEquivalent.formatted(.number.precision(.fractionLength(0...0)))) \(UserDefaultsManager.shared.currency) / day")
-                    .customFont(.poppinsRegular, size: .twelve)
+    // MARK: - Hero Amount Field
+    private var amountCard: some View {
+        ZStack {
+            TextField("", text: digitsBinding)
+                .keyboardType(.numberPad)
+                .focused($isAmountFocused)
+                .foregroundStyle(.clear)
+                .tint(.clear)
+                .accessibilityLabel("Monthly budget amount")
+                .accessibilityValue(rawDigits.isEmpty ? "Empty" : "\(formattedInput) \(currency)")
+
+            HStack(alignment: .firstTextBaseline, spacing: 6) {
+                Text(currency)
+                    .customFont(.poppinsMedium, size: .sixteen)
                     .foregroundStyle(Color.blackPrimary.opacity(0.45))
+
+                Text(formattedInput.isEmpty ? "0" : formattedInput)
+                    .customFont(.poppinsSemiBold, size: .thirtySix)
+                    .foregroundStyle(rawDigits.isEmpty ? Color.blackPrimary.opacity(0.25) : Color.blackPrimary)
+                    .monospacedDigit()
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.45)
                     .contentTransition(.numericText())
-                    .animation(.easeInOut(duration: 0.2), value: dailyEquivalent)
-            } else {
-                Text("Enter an amount to see your daily budget")
-                    .customFont(.poppinsRegular, size: .twelve)
-                    .foregroundStyle(Color.blackPrimary.opacity(0.3))
+                    .animation(.easeInOut(duration: 0.15), value: rawDigits)
             }
+            .accessibilityHidden(true)
+            .allowsHitTesting(false)
         }
-        .padding(.top, 14)
-        .frame(height: 16)
+        .frame(maxWidth: .infinity, minHeight: 88)
+        .padding(.horizontal, 16)
+        .padding(.vertical, 16)
+        .cardSurface(radius: 20)
+        .contentShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .onTapGesture { isAmountFocused = true }
     }
 
-    // MARK: Quick Amounts
+    // MARK: - Quick Amount Chips
     private var quickAmountRow: some View {
         HStack(spacing: 10) {
             ForEach(quickAmounts, id: \.self) { amount in
-                let isSelected = parsedAmount == amount
+                let isSelected = Int(rawDigits) == amount
                 Button {
-                    selectQuickAmount(amount)
+                    UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                    rawDigits = String(amount)
+                    showSaveError = false
                 } label: {
                     Text(amount.formatted(.number.notation(.compactName)))
                         .customFont(.poppinsMedium, size: .thirteen)
-                        .foregroundStyle(isSelected ? Color.blackPrimary : Color.blackPrimary)
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 10)
+                        .foregroundStyle(isSelected ? Color.whitePrimary : Color.blackPrimary)
+                        .frame(maxWidth: .infinity, minHeight: 44)
                         .background(
-                            Capsule()
-                                .fill(isSelected ? Color.blackPrimary.opacity(0.12) : Color.clear)
-                                .overlay(
-                                    Capsule()
-                                        .stroke(isSelected ? Color.blackPrimary.opacity(0.4) : Color.blackPrimary.opacity(0.15), lineWidth: 1)
-                                )
+                            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                                .fill(isSelected ? Color.homeHeroSurface : Color.homeCardSurface)
+                        )
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                                .stroke(isSelected ? Color.clear : Color.blackPrimary.opacity(0.1), lineWidth: 1)
                         )
                 }
+                .accessibilityAddTraits(isSelected ? .isSelected : [])
             }
         }
-        .padding(.horizontal, 24)
-        .padding(.top, 28)
     }
 
-    // MARK: Actions
-    private func selectQuickAmount(_ amount: Double) {
-        budgetInput = String(format: "%.0f", amount)
+    // MARK: - Live Insight Card
+    private var insightCard: some View {
+        Group {
+            if let amount = parsedAmount {
+                let preview = engine.budgetPreview(for: amount)
+                if preview.isBelowSpent {
+                    HStack(alignment: .top, spacing: 10) {
+                        Image(systemName: "exclamationmark.triangle.fill")
+                            .font(.system(size: 16, weight: .semibold))
+                            .foregroundStyle(Color.expenseColor)
+                            .padding(.top, 2)
+
+                        Text("Below this month's spending (\(formatCurrency(engine.homeSummary.monthSpent))). You will show as over budget by \(formatCurrency(preview.overBy)).")
+                            .customFont(.poppinsRegular, size: .twelve)
+                            .foregroundStyle(Color.expenseColor)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(16)
+                    .cardSurface(radius: 18)
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel("Warning. Below this month's spending of \(formatCurrency(engine.homeSummary.monthSpent)). You will show as over budget by \(formatCurrency(preview.overBy)).")
+                } else {
+                    VStack(alignment: .leading, spacing: 8) {
+                        HStack(spacing: 8) {
+                            Image(systemName: "checkmark.circle.fill")
+                                .font(.system(size: 15, weight: .semibold))
+                                .foregroundStyle(Color.incomeColor)
+                            Text("Remaining after update: \(formatCurrency(preview.remaining))")
+                                .customFont(.poppinsMedium, size: .thirteen)
+                                .foregroundStyle(Color.blackPrimary)
+                                .monospacedDigit()
+                        }
+
+                        Text("Safe to spend about \(formatCurrency(preview.safeToSpendPerDay)) / day for the rest of the month")
+                            .customFont(.poppinsRegular, size: .twelve)
+                            .foregroundStyle(Color.blackPrimary.opacity(0.6))
+                            .monospacedDigit()
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(16)
+                    .cardSurface(radius: 18)
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel("Remaining after update \(formatCurrency(preview.remaining)). Safe to spend about \(formatCurrency(preview.safeToSpendPerDay)) per day for the rest of the month.")
+                }
+            } else {
+                HStack(spacing: 8) {
+                    Image(systemName: "info.circle")
+                        .font(.system(size: 15))
+                        .foregroundStyle(Color.blackPrimary.opacity(0.45))
+                    Text("Enter a monthly limit to preview your daily target.")
+                        .customFont(.poppinsRegular, size: .twelve)
+                        .foregroundStyle(Color.blackPrimary.opacity(0.55))
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(16)
+                .cardSurface(radius: 18)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel("Enter a monthly limit to preview your daily target.")
+            }
+        }
+        .animation(.easeInOut(duration: 0.2), value: parsedAmount)
     }
 
+    // MARK: - Helpers
     private func saveBudget() {
         guard let value = parsedAmount else { return }
-        engine.updateMonthlyBudget(value)
-        dismiss()
+        if engine.updateMonthlyBudget(value) {
+            UINotificationFeedbackGenerator().notificationOccurred(.success)
+            dismiss()
+        } else {
+            showSaveError = true
+        }
     }
 
-    /// Keeps the input to digits and a single decimal point — a
-    /// defensive guard against decimal-pad edge cases on some locales.
-    private func sanitize(_ newValue: String) {
-        var filtered = newValue.filter { $0.isNumber || $0 == "." }
-        if filtered.filter({ $0 == "." }).count > 1 {
-            filtered = budgetInput
-        }
-        if filtered != budgetInput {
-            budgetInput = filtered
-        }
+    private func formatAmount(_ value: Double) -> String {
+        value.formatted(.number.precision(.fractionLength(0...2)))
+    }
+
+    private func formatCurrency(_ value: Double) -> String {
+        "\(currency) \(value.formatted(.number.precision(.fractionLength(0...2))))"
     }
 }
 
-#Preview {
-    let container = try! ModelContainer(
-        for: Transaction.self,
-        configurations: ModelConfiguration(isStoredInMemoryOnly: true)
-    )
-    let engine = TransactionEngine(modelContext: container.mainContext)
-
-    AddBudgetSheet()
-        .environment(engine)
+#if DEBUG
+private enum AddBudgetPreviewFactory {
+    static func makeEngine(budget: Double, spent: Double = 0) -> TransactionEngine? {
+        guard let container = try? ModelContainer(
+            for: Transaction.self,
+            configurations: ModelConfiguration(isStoredInMemoryOnly: true)
+        ) else { return nil }
+        if spent > 0 {
+            container.mainContext.insert(
+                Transaction(amount: spent, date: .now, amountTitle: "Monthly Expenses", category: .other, type: .expense)
+            )
+            try? container.mainContext.save()
+        }
+        if budget <= 0 {
+            UserDefaultsManager.shared.monthlyBudget = 0
+        }
+        let engine = TransactionEngine(modelContext: container.mainContext)
+        if budget > 0 {
+            engine.updateMonthlyBudget(budget)
+        }
+        return engine
+    }
 }
+
+#Preview("First Time (No Budget)") {
+    if let engine = AddBudgetPreviewFactory.makeEngine(budget: 0) {
+        AddBudgetSheet().environment(engine)
+    }
+}
+
+#Preview("Updating Existing Budget") {
+    if let engine = AddBudgetPreviewFactory.makeEngine(budget: 50_000, spent: 18_500) {
+        AddBudgetSheet().environment(engine)
+    }
+}
+
+#Preview("Below Spent Warning") {
+    if let engine = AddBudgetPreviewFactory.makeEngine(budget: 20_000, spent: 35_000) {
+        AddBudgetSheet().environment(engine)
+    }
+}
+
+#Preview("Very Large Number") {
+    if let engine = AddBudgetPreviewFactory.makeEngine(budget: 950_000_000, spent: 120_000_000) {
+        AddBudgetSheet().environment(engine)
+    }
+}
+
+#Preview("Accessibility XXXL") {
+    if let engine = AddBudgetPreviewFactory.makeEngine(budget: 50_000, spent: 18_500) {
+        AddBudgetSheet()
+            .environment(engine)
+            .environment(\.dynamicTypeSize, .accessibility5)
+    }
+}
+#endif

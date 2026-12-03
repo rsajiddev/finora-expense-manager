@@ -511,7 +511,6 @@ enum HomeSampleData {
             (950 * scale, -9, "Previous Week Retainer", .other, .income)
         ]
         for item in samples {
-            
             let date = cal.date(byAdding: .day, value: item.1, to: now) ?? now
             context.insert(Transaction(amount: item.0, date: date, amountTitle: item.2, category: item.3, type: item.4))
         }
@@ -519,39 +518,11 @@ enum HomeSampleData {
     }
 }
 
-#Preview("Empty") {
+#Preview {
     if let engine = HomeSampleData.makeEngine(budget: 4500, empty: true) {
         HomeView().environment(engine)
     }
 }
 
-#Preview("Normal") {
-    if let engine = HomeSampleData.makeEngine(budget: 4500) {
-        HomeView().environment(engine)
-    }
-}
 
-#Preview("Over Budget") {
-    if let engine = HomeSampleData.makeEngine(budget: 150) {
-        HomeView().environment(engine)
-    }
-}
-
-#Preview("No Budget") {
-    if let engine = HomeSampleData.makeEngine(budget: 0) {
-        HomeView().environment(engine)
-    }
-}
-
-#Preview("Hidden Amounts") {
-    if let engine = HomeSampleData.makeEngine(budget: 4500, hideAmounts: true) {
-        HomeView().environment(engine)
-    }
-}
-
-#Preview("Very Large Numbers") {
-    if let engine = HomeSampleData.makeEngine(budget: 250_000_000, largeNumbers: true) {
-        HomeView().environment(engine)
-    }
-}
 #endif

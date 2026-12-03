@@ -55,6 +55,13 @@ struct DeletedTransaction {
     let notes: String?
 }
 
+struct BudgetPreview {
+    let remaining: Double
+    let safeToSpendPerDay: Double
+    let isBelowSpent: Bool
+    let overBy: Double
+}
+
 struct HomeSummary {
     var monthlyBudget: Double
     var monthIncome: Double
@@ -102,7 +109,28 @@ final class TransactionEngine {
         fetchAll()
     }
 
-    func updateMonthlyBudget(_ value: Double) { monthlyBudget = value; UserDefaultsManager.shared.monthlyBudget = value }
+    @discardableResult
+    func updateMonthlyBudget(_ value: Double) -> Bool {
+        guard value.isFinite, value > 0, value <= 999_999_999 else { return false }
+        monthlyBudget = value
+        UserDefaultsManager.shared.monthlyBudget = value
+        return true
+    }
+
+    func budgetPreview(for budget: Double) -> BudgetPreview {
+        let calendar = Calendar.current
+        let monthDays = calendar.range(of: .day, in: .month, for: referenceDate)?.count ?? 30
+        let day = calendar.component(.day, from: referenceDate)
+        let daysLeft = max(monthDays - day + 1, 1)
+        let spent = homeSummary.monthSpent
+        let remaining = budget - spent
+        return BudgetPreview(
+            remaining: remaining,
+            safeToSpendPerDay: max(remaining, 0) / Double(daysLeft),
+            isBelowSpent: budget < spent,
+            overBy: max(spent - budget, 0)
+        )
+    }
 
     @discardableResult
     func addTransaction(amount: Double, title: String, category: TransactionCategory, type: TransactionType, notes: String? = nil) -> Bool {
