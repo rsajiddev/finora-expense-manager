@@ -511,6 +511,7 @@ enum HomeSampleData {
             (950 * scale, -9, "Previous Week Retainer", .other, .income)
         ]
         for item in samples {
+            
             let date = cal.date(byAdding: .day, value: item.1, to: now) ?? now
             context.insert(Transaction(amount: item.0, date: date, amountTitle: item.2, category: item.3, type: item.4))
         }
